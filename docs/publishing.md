@@ -14,15 +14,16 @@
 
 Сейчас `metadata.txt` ссылается на
 `DanilNewLayer/NL_RGIS_MosReg`. Если репозиторий будет называться иначе,
-поправьте `homepage`, `repository` и `tracker` до публикации. На момент
-подготовки страница репозитория ещё не создана — создайте пустой
-репозиторий на GitHub до первого пуша.
+поправьте `homepage`, `repository` и `tracker`.
 
-## 1. Первый коммит и пуш
+Репозиторий уже создан, ветка `main` и тег `v1.0.0` запушены:
+<https://github.com/DanilNewLayer/NL_RGIS_MosReg>. GitHub Actions собрал
+Release `v1.0.0` с файлом `NL_RGIS_MosReg.zip`.
 
-Репозиторий уже инициализирован локально, коммит и тег `v1.0.0` созданы,
-remote `origin` добавлен. Осталось создать пустой репозиторий на GitHub
-и выполнить:
+## 1. Повторный пуш
+
+Локальный репозиторий, коммит и тег `v1.0.0` готовы, remote `origin`
+добавлен. Для повторной отправки:
 
 ```powershell
 cd "C:\Users\62209\OneDrive\Documents\deepseek-harness\default-workspace\NL_RGIS_MosReg"
