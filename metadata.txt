@@ -1,0 +1,26 @@
+[general]
+name=NL_RGIS_MosReg
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Layers of the Moscow Region geoportal (rgis.mosreg.ru) in QGIS with the site's colors, outlines and icons: 156 layers in 23 sections, 4 cartographic basemaps, detailed geometry at zoom 22, automatic tiling of large extents.
+version=1.0.0
+author=Architect Danil Marzaev
+email=newlayer@ro.ru
+
+about=NL_RGIS_MosReg loads the layer catalogue and cartographic basemaps of the Moscow Region geoportal (rgis.mosreg.ru) into QGIS. The catalogue repeats the site's tree: 23 sections and 156 layers, including PZZ territorial zones, land plots, GPZU, forest management, ecology, transport, healthcare, education, culture and other regional datasets. Four basemaps are available: the regional map, orthophotos of 2014 and 2020, and the land-plot mix. The extent can be taken from the current map canvas or from any vector layer. Geometry is requested at zoom 22 — only at this scale the portal returns accurate contours — and large extents are automatically split into tiles so that the server-side feature limit does not truncate the result. Colours, outlines and point icons are taken from the portal legend, so the layers look like they do on the site. / Плагин загружает каталог слоёв и картографические основы геопортала Московской области (rgis.mosreg.ru) в QGIS. Каталог повторяет дерево сайта: 23 раздела и 156 слоёв — территориальные зоны ПЗЗ, земельные участки, ГПЗУ, лесное хозяйство, экология, транспорт, здравоохранение, образование, культура и другие региональные данные. Доступны четыре основы: карта Московской области, ортофотопланы 2014 и 2020 годов и «Земельные участки mix». Охват берётся по текущему окну карты или по любому векторному слою. Геометрия запрашивается на zoom 22 — только на этом масштабе портал отдаёт точные контуры, — а большой охват автоматически делится на захватки, чтобы лимит объектов не обрезал выборку. Цвета, обводки и иконки точек берутся из легенды портала, поэтому слои выглядят как на сайте.
+
+homepage=https://github.com/DanilNewLayer/NL_RGIS_MosReg#readme
+repository=https://github.com/DanilNewLayer/NL_RGIS_MosReg
+tracker=https://github.com/DanilNewLayer/NL_RGIS_MosReg/issues
+license=GPL-2.0
+
+hasProcessingProvider=no
+
+tags=rgis,mosreg,mosoblarhitektura,geoportal,pzz,gpzu,land,web
+category=Web
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+
+changelog=1.0.0 — первый выпуск NL_RGIS_MosReg: фирменное окно, меню «Модули newlayer.ru», каталог из 23 разделов и 156 слоёв РГИС МО, четыре картографические основы, охват по окну карты или по слою, загрузка на zoom 22 с дроблением на захватки, стили и иконки из легенды геопортала.

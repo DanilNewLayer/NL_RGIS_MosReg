@@ -1,0 +1,49 @@
+name: Release NL_RGIS_MosReg package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate metadata
+        run: |
+          python .github/scripts/validate_plugin.py \
+            --expected-version "${GITHUB_REF_NAME#v}"
+
+      - name: Build QGIS plugin package
+        run: |
+          mkdir -p build/NL_RGIS_MosReg
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='build' \
+            --exclude='dist' \
+            --exclude='__pycache__' \
+            --exclude='*.pyc' \
+            --exclude='*.zip' \
+            ./ build/NL_RGIS_MosReg/
+          cd build
+          zip -r ../NL_RGIS_MosReg.zip NL_RGIS_MosReg
+
+      - name: Validate package
+        run: |
+          python .github/scripts/validate_plugin.py \
+            --zip NL_RGIS_MosReg.zip \
+            --expected-version "${GITHUB_REF_NAME#v}"
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NL_RGIS_MosReg.zip
+          overwrite_files: true
