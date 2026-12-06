@@ -34,10 +34,7 @@ from qgis.PyQt.QtGui import QColor
 
 from . import config
 
-try:
-    RENDER_MM = QgsUnitTypes.RenderUnit.RenderMillimeters
-except AttributeError:  # QGIS 3.22 и старше
-    RENDER_MM = QgsUnitTypes.RenderMillimeters
+RENDER_MM = QgsUnitTypes.RenderUnit.RenderMillimeters
 
 LEGEND_FAMILY = {
     "POLYGON": "polygon",
@@ -50,12 +47,9 @@ LEGEND_FAMILY = {
 
 
 def _cache_dir() -> str:
-    try:
-        location = QStandardPaths.writableLocation(
-            QStandardPaths.StandardLocation.CacheLocation
-        )
-    except AttributeError:  # Qt5
-        location = QStandardPaths.writableLocation(QStandardPaths.CacheLocation)
+    location = QStandardPaths.writableLocation(
+        QStandardPaths.StandardLocation.CacheLocation
+    )
     if not location:
         location = os.path.join(tempfile.gettempdir(), "NL_RGIS_MosReg")
     path = os.path.join(location, "NL_RGIS_MosReg", "icons")

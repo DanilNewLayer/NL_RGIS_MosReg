@@ -16,12 +16,20 @@
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import time
 import urllib.parse
 import urllib.request
 
 from . import config
+
+LOGGER = logging.getLogger(__name__)
+
+# Геопортал доступен только по http/https: схемы file:, ftp: и
+# пользовательские схемы запрещены.
+_ALLOWED_SCHEMES = frozenset(("http", "https"))
+_OPENER = urllib.request.build_opener()
 
 try:  # QGIS обычно поставляется с requests; urllib остаётся запасным вариантом
     import requests
@@ -36,6 +44,14 @@ class RgisError(Exception):
 def bbox_string(bbox) -> str:
     """bbox=(xmin, ymin, xmax, ymax) -> строка для параметра bbox."""
     return ",".join(f"{float(value):.6f}" for value in bbox)
+
+
+def _open_url(request, timeout):
+    """Открывает URL только с разрешённой схемой (http или https)."""
+    scheme = urllib.parse.urlsplit(request.full_url).scheme.lower()
+    if scheme not in _ALLOWED_SCHEMES:
+        raise RgisError(f"Запрещённая схема URL: {scheme or 'не указана'}")
+    return _OPENER.open(request, timeout=timeout)
 
 
 def _error_message(payload, status: int) -> str:
@@ -78,8 +94,8 @@ class RgisClient:
         for session in sessions:
             try:
                 session.close()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001 - закрытие не должно ломать остановку
+                LOGGER.debug("Не удалось закрыть HTTP-сессию: %s", exc)
         self._local = threading.local()
 
     # ------------------------------------------------------------- transport
@@ -103,7 +119,7 @@ class RgisClient:
                             "Accept": "application/json, */*",
                         },
                     )
-                    with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    with _open_url(request, self.timeout) as response:
                         status = getattr(response, "status", 200)
                         body = response.read()
             except (requests.RequestException if requests else OSError) as exc:

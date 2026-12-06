@@ -3,7 +3,7 @@ name=NL_RGIS_MosReg
 qgisMinimumVersion=3.22
 qgisMaximumVersion=3.99
 description=Layers of the Moscow Region geoportal (rgis.mosreg.ru) in QGIS with the site's colors, outlines and icons: 156 layers in 23 sections, 4 cartographic basemaps, detailed geometry at zoom 22, automatic tiling of large extents.
-version=1.0.0
+version=1.0.1
 author=Architect Danil Marzaev
 email=newlayer@ro.ru
 
@@ -23,4 +23,4 @@ experimental=False
 deprecated=False
 server=False
 
-changelog=1.0.0 — первый выпуск NL_RGIS_MosReg: фирменное окно, меню «Модули newlayer.ru», каталог из 23 разделов и 156 слоёв РГИС МО, четыре картографические основы, охват по окну карты или по слою, загрузка на zoom 22 с дроблением на захватки, стили и иконки из легенды геопортала.
+changelog=1.0.1 — исправления для публикации: Qt6-совместимые перечисления (QgsTask.Flag, QgsUnitTypes.RenderUnit, QStandardPaths.StandardLocation), проверка схемы URL при запросах через urllib, логирование ошибок закрытия HTTP-сессий, SHA-256 вместо MD5 для дедупликации объектов. 1.0.0 — первый выпуск NL_RGIS_MosReg: фирменное окно, меню «Модули newlayer.ru», каталог из 23 разделов и 156 слоёв РГИС МО, четыре картографические основы, охват по окну карты или по слою, загрузка на zoom 22 с дроблением на захватки, стили и иконки из легенды геопортала.

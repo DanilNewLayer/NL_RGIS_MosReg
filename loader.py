@@ -27,7 +27,7 @@ class LoadTask(QgsTask):
     layerStatus = pyqtSignal(int, str)
 
     def __init__(self, items, bbox):
-        super().__init__("Загрузка слоёв РГИС МО", QgsTask.CanCancel)
+        super().__init__("Загрузка слоёв РГИС МО", QgsTask.Flag.CanCancel)
         self.items = list(items)
         self.bbox = bbox
         self.client = None

@@ -61,7 +61,8 @@ def feature_key(feature: dict) -> Tuple[str, str]:
         sort_keys=True,
         ensure_ascii=False,
     )
-    return ("hash", hashlib.md5(payload.encode("utf-8")).hexdigest())
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return ("hash", digest)
 
 
 @dataclass

@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 PLUGIN_NAME = "NL_RGIS_MosReg"
-PLUGIN_VERSION = "1.0.0"
+PLUGIN_VERSION = "1.0.1"
 PLUGIN_TITLE = "Слои и основы РГИС МО"
 
 MENU_NAME = "&Модули newlayer.ru"
