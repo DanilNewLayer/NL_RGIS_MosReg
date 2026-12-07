@@ -83,17 +83,16 @@ current map canvas or from any vector layer.
 Требуется QGIS 3.22+. Плагин не использует внешних зависимостей: сеть —
 через `requests` (входит в QGIS) с запасным вариантом на `urllib`.
 
-### Из GitHub Releases
+### Из официального репозитория QGIS
 
-1. Скачайте `NL_RGIS_MosReg.zip` из
-   [Releases](https://github.com/DanilNewLayer/NL_RGIS_MosReg/releases).
-2. QGIS → **Модули → Управление модулями… → Установить из ZIP**.
-3. Включите **NL_RGIS_MosReg**.
+Плагин опубликован в [официальном репозитории QGIS](https://plugins.qgis.org/plugins/NL_RGIS_MosReg/).
+В QGIS откройте **Модули → Управление модулями…**, найдите
+`NL_RGIS_MosReg` и нажмите **Установить**.
 
 ### Локально из ZIP
 
-1. QGIS → **Модули → Управление модулями… → Установить из ZIP**.
-2. Выберите `NL_RGIS_MosReg-1.0.0.zip`.
+1. Скачайте `NL_RGIS_MosReg.zip` из [последнего релиза](https://github.com/DanilNewLayer/NL_RGIS_MosReg/releases/latest).
+2. QGIS → **Модули → Управление модулями… → Установить из ZIP**.
 3. Включите **NL_RGIS_MosReg**.
 4. Пункт появится в меню **Модули → Модули newlayer.ru** и на панели.
 
